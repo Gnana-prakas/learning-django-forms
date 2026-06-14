@@ -33,7 +33,10 @@
         <a href="{% url 'users:login' %}">
             <span role="img" aria-label="Posts">user login </span>
 
-            </a>
+            </a> |
+        <form action="{% url 'users:logout' %}" method="POST"> 
+            {% csrf_token %}
+            <button type="submit"> logout</button> </form>
     </nav>
     <main>
         {% block content %}
