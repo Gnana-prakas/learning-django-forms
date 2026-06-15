@@ -24,7 +24,10 @@ def login_view(request):
             print(form.get_user())
             #login here
             login(request,form.get_user())
-            return redirect("posts:list")
+            if 'next' in request.POST:
+                return redirect(request.POST.get('next'))
+            else:
+                return redirect("posts:list")
 
         
     else:
